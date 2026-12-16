@@ -63,7 +63,7 @@ async () => {
      if (user.role !== "owner" && user.role !== "admin") throw new Error("Owner or admin access required")
 
      return keiki.deploy_agent({
-       external_ref: "order-support",
+       external_ref: "<confirmed deployment ref>",
        agent: {
          name: "Order support",
          system_prompt: "Help customers track orders. Ask for the order number if it's missing. Never invent a shipping date."
@@ -91,13 +91,13 @@ async () => {
      if (org.id !== "<confirmed workspace ID>") throw new Error("Wrong Keiki workspace")
 
      return keiki.deploy_agent({
-       external_ref: "order-support",
+       external_ref: "<confirmed deployment ref>",
        agent: {},
        channels: [{ type: "api" }]
      })
    }
    ```
 
-3. Inspect `channelResults` for payment or setup errors. Call `keiki.get_deployment({ externalRef: "order-support" })` and verify the requested channel is `connected` before reporting that the agent is live.
+3. Inspect `channelResults` for payment or setup errors. Call `keiki.get_deployment({ externalRef: "<confirmed deployment ref>" })` with the same reference and verify the requested channel is `connected` before reporting that the agent is live.
 
 Sources: [Build a new agent](https://onkeiki.com/docs/build-agent), [Keiki setup guide](https://onkeiki.com/setup.md), [Code Mode MCP](https://onkeiki.com/docs/mcp-codemode), [Keiki MCP authentication](https://onkeiki.com/docs/mcp).
