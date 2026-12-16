@@ -8,7 +8,13 @@ Bring your agent or build one on Keiki. Keiki runs the line, the conversation an
 
 ## Install the skills
 
-Clone the pack from the root of the project where you want to use it:
+From your project root, run the Skills CLI and select the skills and coding assistants you want to use:
+
+```sh
+npx skills add Mail-0/keiki-skills
+```
+
+To install manually, clone the pack:
 
 ```sh
 git clone https://github.com/Mail-0/keiki-skills.git /path/to/keiki-skills
@@ -34,6 +40,8 @@ If your session is already open, start a fresh one so it can discover the skills
 | [keiki-mcp](skills/keiki-mcp/SKILL.md) | Connect your coding assistant to Keiki with OAuth and confirm which workspace it's using. |
 
 For a real iMessage test, you'll need a Keiki account, an eligible line for your workflow, and a device or consenting recipient to test with. To work against your Keiki account from Claude Code, Cursor, or Codex, install the MCP connection separately using the [MCP skill](skills/keiki-mcp/SKILL.md).
+
+This pack helps you build the integration. For going live, testing your agent, and setting up guardrails, see the companion [onKeiki/skills](https://github.com/onKeiki/skills) pack.
 
 ## Develop this pack
 
