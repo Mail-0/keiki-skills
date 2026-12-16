@@ -78,7 +78,7 @@ async () => {
    async () => keiki.talk_to_agent({ agent: "<agent ID>", message: "Where’s my order?" })
    ```
 
-   If the call returns a `jobId`, check it with `keiki.check_job({ jobId })`. If the instructions need changes, redeploy with the same `external_ref` and updated `agent.system_prompt`, then test again.
+   If the call returns a `jobId`, check it with `keiki.check_job({ jobId })`. If the instructions need changes, redeploy with the same `external_ref` and updated `agent.system_prompt`, then repeat the test with `fresh: true` in the `talk_to_agent` arguments. This clears your prior MCP test thread with that agent instead of continuing it.
 
 ## Go live only when requested
 
